@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pariwisata - Destinasi Wisata Indonesia</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }    
+        
+        body {        
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;        
+            line-height: 1.6;        
+            color: #333;    
+        }    
+        
+        header {        
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);        
+            color: white;        
+            padding-top: 2rem;        
+            text-align: center;
+            /* PERBAIKAN Z-INDEX */
+            position: relative; 
+            z-index: 1000;
+        }    
+        
+        header h1 {        
+            font-size: 2.5rem;        
+            margin-bottom: 0.5rem;    
+        }    
+        
+        header p {        
+            font-size: 1.2rem;        
+            opacity: 0.9;        
+            padding-bottom: 1rem;    
+        }    
+        
+        nav {        
+            background-color: #333;        
+            padding: 1rem;
+            width: 100%;
+            /* PERBAIKAN Z-INDEX */
+            position: relative;
+            z-index: 1001; 
+        }    
+        
+        nav ul {        
+            list-style: none;        
+            display: flex;        
+            justify-content: center;        
+            gap: 2rem;    
+        }    
+        
+        nav a {        
+            color: white;        
+            text-decoration: none;        
+            font-weight: 500;        
+            transition: color 0.3s;    
+        }    
+        
+        nav a:hover {        
+            color: #667eea;    
+        }    
+        
+        main {        
+            display: flex;        
+            max-width: 1200px;        
+            margin: 2rem auto;        
+            padding: 0 1rem;        
+            gap: 2rem;
+            /* Z-index tambahan jika diperlukan, tapi main harus di bawah header */
+            position: relative;
+            z-index: 1;
+        }    
+        
+        aside {        
+            flex: 0 0 300px;        
+            background-color: #f8f9fa;        
+            padding: 1.5rem;        
+            border-radius: 10px;        
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);        
+            height: fit-content;    
+        }    
+        
+        aside h2 {        
+            color: #667eea;        
+            margin-bottom: 1rem;        
+            font-size: 1.5rem;    
+        }    
+        
+        aside img {        
+            width: 100%;        
+            border-radius: 8px;        
+            margin-bottom: 1rem;    
+        }    
+        
+        aside .profile-info {        
+            margin-top: 1rem;    
+        }    
+        
+        aside .profile-info p {        
+            margin-bottom: 0.5rem;        
+            font-size: 0.9rem;    
+        }    
+        
+        aside .profile-info strong {        
+            color: #667eea;    
+        }    
+        
+        article {        
+            flex: 1;        
+            background-color: white;        
+            padding: 2rem;        
+            border-radius: 10px;        
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);    
+        }    
+        
+        article h2 {        
+            color: #667eea;        
+            margin-bottom: 1rem;        
+            font-size: 2rem;    
+        }    
+        
+        article h3 {        
+            color: #764ba2;        
+            margin-top: 1.5rem;        
+            margin-bottom: 0.5rem;    
+        }    
+        
+        article p {        
+            margin-bottom: 1rem;        
+            text-align: justify;    
+        }    
+        
+        article img {        
+            width: 100%;        
+            border-radius: 8px;        
+            margin: 1rem 0;    
+        }    
+        
+        .destination-card {        
+            background-color: #f8f9fa;        
+            padding: 1.5rem;        
+            border-radius: 8px;        
+            margin-bottom: 1.5rem;        
+            border-left: 4px solid #667eea;    
+        }    
+        
+        footer {        
+            background-color: #333;        
+            color: white;        
+            text-align: center;        
+            padding: 2rem;        
+            margin-top: 3rem;    
+        }    
+        
+        footer p {        
+            margin-bottom: 0.5rem;    
+        }    
+        
+        @media (max-width: 768px) {        
+            main {            
+                flex-direction: column;        
+            }        
+            aside {            
+                flex: 1;            
+                order: 2;        
+            }        
+            article {            
+                order: 1;        
+            }        
+            nav ul {            
+                flex-direction: column;            
+                gap: 1rem;        
+            }    
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Jelajahi Indonesia</h1>
+        <p>Keindahan Nusantara dalam Satu Genggaman</p>
+        
+        <nav>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#destinasi">Destinasi</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <aside>
+            <h2>Profil</h2>
+            
+            <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=400&h=400&fit=crop"
+                 alt="Foto Profil Pemandu Wisata">
+            
+            <div class="profile-info">
+                <p><strong>Nama:</strong> Budi Santoso</p>
+                <p><strong>Profesi:</strong> Pemandu Wisata</p>
+                <p><strong>Pengalaman:</strong> 10 Tahun</p>
+                <p><strong>Spesialisasi:</strong> Wisata Alam & Budaya</p>
+            </div>
+            
+            <h3 style="margin-top: 2rem; color: #667eea;">Tentang Kami</h3>
+            <p style="font-size: 0.9rem; margin-top: 1rem;">
+                Kami adalah platform yang menyediakan informasi lengkap tentang destinasi wisata
+                terbaik di Indonesia. Dengan pengalaman lebih dari 10 tahun, kami siap membantu
+                Anda merencanakan liburan impian.
+            </p>
+            
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=250&fit=crop"
+                 alt="Tim Pemandu Wisata"
+                 style="margin-top: 1rem;">
+        </aside>
+
+        <article>
+            <h2>Destinasi Wisata Populer di Indonesia</h2>
+            
+            <p>
+                Indonesia adalah negara kepulauan terbesar di dunia dengan lebih dari 17.000 pulau.
+                Keindahan alamnya yang memukau, kekayaan budaya yang beragam, dan keramahan penduduknya
+                menjadikan Indonesia sebagai destinasi wisata favorit wisatawan mancanegara.
+            </p>
+            
+            <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?w=800&h=400&fit=crop"
+                 alt="Pemandangan Bali">
+
+            <div class="destination-card">
+                <h3>1. Bali - Pulau Dewata</h3>
+                <p>
+                    Bali terkenal dengan pantainya yang indah, pura-pura yang megah, dan budaya yang kaya.
+                    Destinasi favorit untuk surfing, diving, dan yoga retreat. Jangan lewatkan Ubud untuk
+                    pengalaman budaya yang autentik dan Seminyak untuk kehidupan malam yang meriah.
+                </p>
+                <p><strong>Waktu Terbaik:</strong> April - Oktober</p>
+                <p><strong>Aktivitas:</strong> Surfing, Diving, Temple Tour, Yoga</p>
+            </div>
+
+            <div class="destination-card">
+                <h3>2. Raja Ampat - Surga Bawah Laut</h3>
+                <p>
+                    Raja Ampat di Papua Barat adalah surga bagi para penyelam. Dengan lebih dari 1.500
+                    spesies ikan dan 537 spesies karang, Raja Ampat memiliki keanekaragaman hayati laut
+                    tertinggi di dunia. Pemandangan karst dan laguna birunya sangat memukau.
+                </p>
+                <p><strong>Waktu Terbaik:</strong> Oktober - April</p>
+                <p><strong>Aktivitas:</strong> Diving, Snorkeling, Island Hopping</p>
+            </div>
+
+            <div class="destination-card">
+                <h3>3. Yogyakarta - Kota Budaya</h3>
+                <p>
+                    Yogyakarta adalah pusat budaya Jawa dengan warisan sejarah yang luar biasa.
+                    Candi Borobudur dan Prambanan adalah keajaiban arsitektur kuno yang wajib dikunjungi.
+                    Jangan lupa mencicipi kuliner khas seperti gudeg dan bakpia.
+                </p>
+                <p><strong>Waktu Terbaik:</strong> Sepanjang tahun</p>
+                <p><strong>Aktivitas:</strong> Temple Tour, Kuliner, Belanja Batik, Keraton Tour</p>
+            </div>
+
+            <h3>Tips Berwisata di Indonesia</h3>
+            <p>
+                Berikut beberapa tips penting untuk liburan yang menyenangkan di Indonesia:
+            </p>
+            <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                <li>Siapkan sunscreen dan topi untuk perlindungan dari matahari tropis</li>
+                <li>Belajar beberapa kata dasar Bahasa Indonesia untuk komunikasi</li>
+                <li>Selalu bawa uang tunai, tidak semua tempat menerima kartu</li>
+                <li>Hormati budaya dan adat istiadat lokal</li>
+                <li>Gunakan jasa pemandu wisata lokal untuk pengalaman yang lebih mendalam</li>
+            </ul>
+
+            <img src="https://images.unsplash.com/photo-1559628376-f3fe5f782a2e?w=800&h=400&fit=crop"
+                 alt="Candi Borobudur Yogyakarta">
+
+            <h3>Kesimpulan</h3>
+            <p>
+                Indonesia menawarkan pengalaman wisata yang tak terlupakan untuk setiap jenis wisatawan.
+                Dari pantai eksotis, gunung yang menantang, hingga kota-kota bersejarah, semuanya ada
+                di sini. Mulai rencanakan petualangan Anda ke Indonesia sekarang!
+            </p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Jelajahi Indonesia. All Rights Reserved.</p>
+        <p>Email: info@jelajahindonesia.com | Telp: +62 812-3456-7890</p>
+        <p>Follow us on Instagram: @jelajahindonesia</p>
+    </footer>
+
+</body>
+</html>
